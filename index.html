@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of Aabha - Enhanced Candle Cost Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #000, #333);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        .logo {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo h1 {
+            font-size: 3.2rem;
+            color: white;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .logo p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        
+        .calculator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .selection-panel {
+            flex: 1;
+            min-width: 350px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .results-panel {
+            flex: 1;
+            min-width: 350px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .panel-title {
+            font-size: 1.7rem;
+            color: #222;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .panel-title i {
+            margin-right: 12px;
+            background: #222;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #222;
+            font-size: 1.15rem;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            background: #f9f9f9;
+            transition: all 0.3s;
+            color: #333;
+        }
+        
+        select:focus, input:focus {
+            border-color: #555;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(85, 85, 85, 0.2);
+        }
+        
+        .unit-display {
+            display: flex;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .unit-display i {
+            margin-right: 8px;
+            color: #555;
+        }
+        
+        .suggestion-box {
+            background: #fff0f0;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 15px;
+            border-left: 4px solid #e53935;
+            display: none;
+            font-size: 1.05rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .suggestion-box p {
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .suggestion-box strong {
+            color: #e53935;
+        }
+        
+        .btn {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            background: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        #ingredients-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            max-height: 500px;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+        
+        .ingredient-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            transition: all 0.3s;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            position: relative;
+        }
+        
+        .ingredient-item:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        
+        .ingredient-info {
+            flex-grow: 1;
+            padding-right: 15px;
+        }
+        
+        .ingredient-name {
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #222;
+            font-size: 1.15rem;
+        }
+        
+        .ingredient-details {
+            display: flex;
+            color: #666;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .ingredient-details span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .ingredient-details i {
+            margin-right: 5px;
+            color: #555;
+        }
+        
+        .ingredient-price {
+            font-weight: 700;
+            color: #222;
+            min-width: 110px;
+            text-align: right;
+            font-size: 1.2rem;
+        }
+        
+        .remove-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.4rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .remove-btn:hover {
+            background: #c62828;
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        }
+        
+        .total-cost {
+            background: linear-gradient(135deg, #222, #000);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .total-label {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+        
+        .total-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .recommended-price {
+            background: linear-gradient(135deg, #c00, #e53935);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            margin-top: 15px;
+        }
+        
+        .recommended-label {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+        
+        .recommended-amount {
+            font-size: 2.2rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .topping-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-top: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .topping-section h2 {
+            font-size: 1.7rem;
+            color: #222;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topping-section h2 i {
+            margin-right: 12px;
+            background: #222;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        
+        .topping-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .topping-group {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .recipe-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-top: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .recipe-section h2 {
+            font-size: 1.7rem;
+            color: #222;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .recipe-section h2 i {
+            margin-right: 12px;
+            background: #222;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        
+        .recipe-form {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .recipe-form input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #4a69bd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .recipe-form button {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .recipe-form button:hover {
+            background: #444;
+        }
+        
+        .recipe-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .recipe-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: #4a69bd;
+        }
+        
+        .recipe-card h3 {
+            color: #222;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .recipe-card h3 i {
+            margin-right: 10px;
+            color: #4a69bd;
+        }
+        
+        .recipe-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .recipe-detail {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            display: none;
+        }
+        
+        .recipe-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .recipe-detail-header h3 {
+            font-size: 1.8rem;
+            color: #222;
+        }
+        
+        .recipe-detail-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .recipe-items {
+            margin-bottom: 30px;
+        }
+        
+        .recipe-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .recipe-item:last-child {
+            border-bottom: none;
+        }
+        
+        .recipe-item-name {
+            flex: 2;
+            font-weight: 600;
+        }
+        
+        .recipe-item-qty {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .recipe-item-price {
+            flex: 1;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        .recipe-totals {
+            border-top: 2px solid #222;
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+        
+        .recipe-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 1.2rem;
+        }
+        
+        .recipe-total.recommended {
+            font-weight: 700;
+            color: #e53935;
+            font-size: 1.4rem;
+        }
+        
+        .delete-recipe-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e53935;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .delete-recipe-btn:hover {
+            background: #c62828;
+            transform: scale(1.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            color: #666;
+            font-size: 1.05rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        .search-highlight {
+            background-color: #fffacd;
+            font-weight: 600;
+            padding: 0 3px;
+            border-radius: 3px;
+        }
+        
+        /* New styles for category indicators */
+        .category-indicator {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            font-weight: normal;
+        }
+        
+        .wax-category { background-color: #f0e68c; color: #333; }
+        .wick-category { background-color: #add8e6; color: #333; }
+        .dye-category { background-color: #ffb6c1; color: #333; }
+        .mica-category { background-color: #d8bfd8; color: #333; }
+        .glitter-category { background-color: #e6e6fa; color: #333; }
+        .fragrance-category { background-color: #98fb98; color: #333; }
+        .dried-category { background-color: #f4a460; color: #333; }
+        .stone-category { background-color: #b0c4de; color: #333; }
+        .base-category { background-color: #d3d3d3; color: #333; }
+        .color-category { background-color: #ffd700; color: #333; }
+        .glass-category { background-color: #87ceeb; color: #333; }
+        .packaging-category { background-color: #ffa07a; color: #333; }
+        .gift-category { background-color: #da70d6; color: #333; }
+        .topping-category { background-color: #20b2aa; color: #fff; }
+        
+        /* Material Management Styles */
+        .management-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-top: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .management-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: #222;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row input, .form-row select {
+            flex: 1;
+            padding: 12px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .material-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        .material-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .material-item:last-child {
+            border-bottom: none;
+        }
+        
+        .material-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .material-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .edit-btn {
+            background: #4a69bd;
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #e53935;
+            color: white;
+        }
+        
+        .import-export {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: flex-end;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-label {
+            padding: 12px 20px;
+            background: #222;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .export-btn {
+            padding: 12px 20px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        /* FIXED: Recipe section import/export buttons */
+        .recipe-section .recipe-file-btn {
+            padding: 12px 20px;
+            background: #222;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+            justify-content: center;
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-container {
+                flex-direction: column;
+            }
+            
+            header {
+                padding: 25px 15px;
+            }
+            
+            .logo h1 {
+                font-size: 2.5rem;
+            }
+            
+            .logo p {
+                font-size: 1.1rem;
+            }
+            
+            .panel-title {
+                font-size: 1.6rem;
+            }
+            
+            .total-amount {
+                font-size: 2.2rem;
+            }
+            
+            .topping-controls {
+                flex-direction: column;
+            }
+            
+            .recipe-form {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .import-export {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>HOUSE OF AABHA</h1>
+                <p>Enhanced Cost Calculator for Candle, Concrete Jar & Packaging</p>
+            </div>
+        </header>
+        
+        <div class="calculator-container">
+            <div class="selection-panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-clipboard-list"></i> Select Materials
+                </h2>
+                
+                <div class="form-group">
+                    <label for="material-group"><i class="fas fa-layer-group"></i> Material Group</label>
+                    <select id="material-group">
+                        <option value="">Select a material group</option>
+                        <!-- Dynamically populated from materialsData -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category"><i class="fas fa-tag"></i> Category</label>
+                    <select id="category" disabled>
+                        <option value="">Select a category first</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ingredient"><i class="fas fa-flask"></i> Ingredient</label>
+                    <select id="ingredient" disabled>
+                        <option value="">Select an ingredient</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity"><i class="fas fa-weight-hanging"></i> Quantity Used</label>
+                    <input type="number" id="quantity" min="0" step="0.1" placeholder="Enter quantity" disabled>
+                    <div class="unit-display">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="unit-info">Unit will appear after selecting ingredient</span>
+                    </div>
+                </div>
+                
+                <div id="suggestion-box" class="suggestion-box">
+                    <p><strong><i class="fas fa-lightbulb"></i> Fragrance Oil Suggestion:</strong></p>
+                    <p>Based on your wax quantity, we recommend using <span id="fragrance-amount">0</span> ml of fragrance oil (6% of wax weight).</p>
+                </div>
+                
+                <button id="add-btn" class="btn">
+                    <i class="fas fa-plus-circle"></i> Add Ingredient
+                </button>
+            </div>
+            
+            <div class="results-panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-calculator"></i> Cost Calculation
+                </h2>
+                
+                <div id="ingredients-list">
+                    <div class="empty-state">
+                        <p>No ingredients added yet. Start by selecting materials on the left.</p>
+                    </div>
+                </div>
+                
+                <div class="total-cost">
+                    <div class="total-label">
+                        <span>Total Cost:</span>
+                    </div>
+                    <div class="total-amount">
+                        <span>₹</span>
+                        <span id="total">0.00</span>
+                    </div>
+                </div>
+                
+                <div class="recommended-price">
+                    <div class="recommended-label">
+                        <span>Selling Price:</span>
+                    </div>
+                    <div class="recommended-amount">
+                        <span>₹</span>
+                        <span id="recommended">0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="topping-section">
+            <h2><i class="fas fa-star"></i> Wax Topping Materials</h2>
+            <p style="margin-bottom: 20px; color: #555;">Decorative wax props</p>
+            
+            <div class="topping-controls">
+                <div class="topping-group">
+                    <div class="form-group">
+                        <label for="topping-wax"><i class="fas fa-fire"></i> Topping Wax</label>
+                        <select id="topping-wax">
+                            <option value="">Select a wax for topping</option>
+                            <!-- Dynamically populated from materialsData -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="topping-wax-qty"><i class="fas fa-weight-hanging"></i> Wax Quantity (GM)</label>
+                        <input type="number" id="topping-wax-qty" min="0" step="1" placeholder="Enter wax quantity">
+                    </div>
+                    
+                    <button id="add-topping-wax" class="btn">
+                        <i class="fas fa-plus"></i> Add Topping Wax
+                    </button>
+                </div>
+                
+                <div class="topping-group">
+                    <div class="form-group">
+                        <label for="topping-color"><i class="fas fa-palette"></i> Topping Color</label>
+                        <select id="topping-color">
+                            <option value="">Select a color for topping</option>
+                            <!-- Dynamically populated from materialsData -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="topping-color-qty"><i class="fas fa-weight-hanging"></i> Color Quantity (GM)</label>
+                        <input type="number" id="topping-color-qty" min="0" step="1" placeholder="Enter color quantity">
+                    </div>
+                    
+                    <button id="add-topping-color" class="btn">
+                        <i class="fas fa-plus"></i> Add Topping Color
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recipe Management -->
+        <div class="recipe-section">
+            <h2><i class="fas fa-book"></i> Recipe Management</h2>
+            
+            <div class="recipe-form">
+                <input type="text" id="recipe-name" placeholder="Enter recipe name">
+                <button id="save-recipe-btn">
+                    <i class="fas fa-save"></i> Save Recipe
+                </button>
+            </div>
+            
+            <div class="recipe-form">
+                <input type="file" id="import-recipes" class="file-input" accept=".json">
+                <label for="import-recipes" class="recipe-file-btn">
+                    <i class="fas fa-file-import"></i> Import Recipes
+                </label>
+                <button id="export-recipes" class="recipe-file-btn">
+                    <i class="fas fa-file-export"></i> Export Recipes
+                </button>
+            </div>
+            
+            <div class="recipe-list" id="recipe-list">
+                <div class="empty-state">
+                    <p>No recipes saved yet. Create a recipe and save it above.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recipe-detail" id="recipe-detail">
+            <div class="recipe-detail-header">
+                <h3 id="detail-name">Candle Recipe</h3>
+                <p id="detail-date">Date: 01 Jan 2023</p>
+            </div>
+            
+            <div class="recipe-items" id="detail-items">
+                <div class="recipe-item">
+                    <div class="recipe-item-name">Ingredient</div>
+                    <div class="recipe-item-qty">Quantity</div>
+                    <div class="recipe-item-price">Cost</div>
+                </div>
+            </div>
+            
+            <div class="recipe-totals">
+                <div class="recipe-total">
+                    <span>Total Cost:</span>
+                    <span id="detail-total">₹0.00</span>
+                </div>
+                <div class="recipe-total recommended">
+                    <span>Selling Price:</span>
+                    <span id="detail-recommended">₹0.00</span>
+                </div>
+            </div>
+            
+            <button id="close-detail" class="btn" style="margin-top: 30px;">
+                <i class="fas fa-times"></i> Close Recipe
+            </button>
+        </div>
+        
+        <!-- Material Management -->
+        <div class="management-panel">
+            <div class="management-header">
+                <h2><i class="fas fa-database"></i> Material Database Management</h2>
+            </div>
+            
+            <div class="import-export">
+                <input type="file" id="import-materials" class="file-input" accept=".json">
+                <label for="import-materials" class="file-label">
+                    <i class="fas fa-file-import"></i> Import Materials
+                </label>
+                <button id="export-materials" class="export-btn">
+                    <i class="fas fa-file-export"></i> Export Materials
+                </button>
+            </div>
+            
+            <div class="management-tabs">
+                <button class="tab-btn active" data-tab="groups">Groups</button>
+                <button class="tab-btn" data-tab="categories">Categories</button>
+                <button class="tab-btn" data-tab="ingredients">Ingredients</button>
+            </div>
+            
+            <!-- Groups Tab -->
+            <div id="groups-tab" class="tab-content active">
+                <div class="form-row">
+                    <input type="text" id="group-key" placeholder="Group Key (e.g., 'candle')">
+                    <input type="text" id="group-name" placeholder="Group Name">
+                </div>
+                <div class="form-actions">
+                    <button id="add-group" class="btn">
+                        <i class="fas fa-plus"></i> Add Group
+                    </button>
+                    <button id="update-group" class="btn" style="background: #4a69bd; display: none;">
+                        <i class="fas fa-sync"></i> Update Group
+                    </button>
+                    <button id="cancel-group" class="btn" style="background: #666; display: none;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+                
+                <div class="material-list" id="groups-list">
+                    <!-- Groups will be listed here -->
+                </div>
+            </div>
+            
+            <!-- Categories Tab -->
+            <div id="categories-tab" class="tab-content">
+                <div class="form-row">
+                    <select id="category-group">
+                        <option value="">Select Group</option>
+                        <!-- Groups will be populated here -->
+                    </select>
+                    <input type="text" id="category-key" placeholder="Category Key (e.g., 'wax')">
+                    <input type="text" id="category-name" placeholder="Category Name">
+                </div>
+                <div class="form-actions">
+                    <button id="add-category" class="btn">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                    <button id="update-category" class="btn" style="background: #4a69bd; display: none;">
+                        <i class="fas fa-sync"></i> Update Category
+                    </button>
+                    <button id="cancel-category" class="btn" style="background: #666; display: none;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+                
+                <div class="material-list" id="categories-list">
+                    <!-- Categories will be listed here -->
+                </div>
+            </div>
+            
+            <!-- Ingredients Tab -->
+            <div id="ingredients-tab" class="tab-content">
+                <div class="form-row">
+                    <select id="ingredient-group">
+                        <option value="">Select Group</option>
+                        <!-- Groups will be populated here -->
+                    </select>
+                    <select id="ingredient-category" disabled>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="text" id="ingredient-name" placeholder="Ingredient Name">
+                    <input type="text" id="ingredient-weight" placeholder="Weight (e.g., '1000 GM')">
+                    <input type="number" id="ingredient-price" placeholder="Price (₹)" step="0.01">
+                </div>
+                <div class="form-actions">
+                    <button id="add-ingredient" class="btn">
+                        <i class="fas fa-plus"></i> Add Ingredient
+                    </button>
+                    <button id="update-ingredient" class="btn" style="background: #4a69bd; display: none;">
+                        <i class="fas fa-sync"></i> Update Ingredient
+                    </button>
+                    <button id="cancel-ingredient" class="btn" style="background: #666; display: none;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+                
+                <div class="material-list" id="ingredients-list-management">
+                    <!-- Ingredients will be listed here -->
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>House of Aabha &copy; 2025 | Premium Handmade Candles</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initial materials data from PDF
+        const initialMaterialsData = {
+            candle: {
+                name: "MATERIAL OF CANDLE",
+                categories: {
+                    wax: {
+                        name: "WAX",
+                        ingredients: [
+                            { name: "AA+ SOY WAX - CHUNKS", weight: "1000 GM", price: 199 },
+                            { name: "SOFT JAR SOY WAX - CHUNKS", weight: "1000 GM", price: 233 },
+                            { name: "GEL WAX", weight: "1000 GM", price: 364 }
+                        ]
+                    },
+                    wick: {
+                        name: "WICK & STICKERS",
+                        ingredients: [
+                            { name: "WICK - 3 INCH", weight: "100 PCS", price: 138 },
+                            { name: "WICK - 5 INCH", weight: "100 PCS", price: 144 },
+                            { name: "WICK - 6 INCH", weight: "100 PCS", price: 156 },
+                            { name: "WICK STICKERS", weight: "100 PCS", price: 109 }
+                        ]
+                    },
+                    dye: {
+                        name: "COLOR DYE",
+                        ingredients: [
+                            { name: "COLOR DYE - YELLOW", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - ORANGE", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - RED", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - BLACK", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - VIOLET", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - PURPLE", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - PINK", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - MAGENTA", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - BROWN", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - BLUE", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - LIGHT GREEN", weight: "30 GM", price: 158 },
+                            { name: "COLOR DYE - DARK GREEN", weight: "50 GM", price: 242 },
+                            { name: "COLOR DYE - PETROL BLUE", weight: "30 GM", price: 158 }
+                        ]
+                    },
+                    mica: {
+                        name: "MICA COLOR",
+                        ingredients: [
+                            { name: "MICA - SILVER (ALUMINUM)", weight: "10 GM", price: 73 },
+                            { name: "MICA - WHITE PEARLY", weight: "10 GM", price: 73 },
+                            { name: "MICA - GOLD", weight: "10 GM", price: 73 },
+                            { name: "MICA - RED BROWN", weight: "10 GM", price: 73 },
+                            { name: "MICA - BRONZE", weight: "10 GM", price: 73 },
+                            { name: "MICA - WINE RED", weight: "10 GM", price: 73 },
+                            { name: "MICA - BLUE", weight: "10 GM", price: 121 },
+                            { name: "MICA - GREEN", weight: "10 GM", price: 121 },
+                            { name: "MICA - NUT BROWN", weight: "10 GM", price: 121 },
+                            { name: "MICA - VIOLET", weight: "10 GM", price: 121 },
+                            { name: "MICA - BROWN GREEN", weight: "10 GM", price: 121 },
+                            { name: "MICA - PEACH", weight: "10 GM", price: 121 },
+                            { name: "MICA - LILAC (GREY PURPLE)", weight: "10 GM", price: 121 },
+                            { name: "MICA - BLACK PEARLS", weight: "10 GM", price: 121 },
+                            { name: "MICA - GREEN PEARLS", weight: "10 GM", price: 121 },
+                            { name: "MICA - AQUA MARINE", weight: "10 GM", price: 121 },
+                            { name: "MICA - BRIGHT YELLOW", weight: "10 GM", price: 121 },
+                            { name: "MICA - BRIGHT RED", weight: "10 GM", price: 121 },
+                            { name: "MICA - DARK PINK", weight: "10 GM", price: 121 },
+                            { name: "MICA - ORANGE SHINE", weight: "10 GM", price: 121 },
+                            { name: "MICA - GOLD DUST 24 CARAT GOLD", weight: "10 GM", price: 121 }
+                        ]
+                    },
+                    glitter: {
+                        name: "GLITTER",
+                        ingredients: [
+                            { name: "GLITTER - GLOW IN DARK", weight: "12 BOX", price: 330 },
+                            { name: "GLITTER - MULTICOLOR RAINBOW", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - HOT PINK", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - COPPER BROWN", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - SILVER HOLOGRAPHIC", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - NEON GREEN", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - ROSE GOLD", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - PURPLE MIX", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - SKY BLUE", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - BRIGHT GOLD", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - CORAL PINK", weight: "10 GM", price: 73 },
+                            { name: "GLITTER - ANTIQUE GOLD", weight: "10 GM", price: 73 }
+                        ]
+                    },
+                    fragrance: {
+                        name: "FRAGRANCE OIL",
+                        ingredients: [
+                            { name: "FRAGRANCE OIL - LAVENDER LUST", weight: "100 ML", price: 260 },
+                            { name: "FRAGRANCE OIL - DARK RED ROSE", weight: "100 ML", price: 279 },
+                            { name: "FRAGRANCE OIL - SANDLE WOOD", weight: "100 ML", price: 351 },
+                            { name: "FRAGRANCE OIL - ARABIAN JASMINE", weight: "100 ML", price: 279 },
+                            { name: "FRAGRANCE OIL - CINNAMON VANILLA", weight: "100 ML", price: 297 },
+                            { name: "FRAGRANCE OIL - ROYAL WHITE MUSK", weight: "100 ML", price: 448 },
+                            { name: "FRAGRANCE OIL - LEMON", weight: "100 ML", price: 218 },
+                            { name: "FRAGRANCE OIL - FRESH LEMON GRASS", weight: "100 ML", price: 297 },
+                            { name: "FRAGRANCE OIL - MYSORE CHANDAN", weight: "100 ML", price: 300 },
+                            { name: "FRAGRANCE OIL - OUDH MA'AL", weight: "100 ML", price: 787 },
+                            { name: "FRAGRANCE OIL - TANGY ORANGE", weight: "100 ML", price: 315 },
+                            { name: "FRAGRANCE OIL - CLASSIC INDIAN VANILLA", weight: "100 ML", price: 345 },
+                            { name: "FRAGRANCE OIL - WATERMELON", weight: "100 ML", price: 279 },
+                            { name: "FRAGRANCE OIL - PEPPERMINT", weight: "100 ML", price: 261 },
+                            { name: "FRAGRANCE OIL - CAFE COFFEE", weight: "100 ML", price: 309 },
+                            { name: "FRAGRANCE OIL - STRAWBERRY", weight: "100 ML", price: 218 },
+                            { name: "FRAGRANCE OIL - DARK CHOCOLATE", weight: "100 ML", price: 279 },
+                            { name: "FRAGRANCE OIL - MASALA TEA", weight: "100 ML", price: 267 },
+                            { name: "FRAGRANCE OIL - ZAFRAAN (SAFFRON)", weight: "100 ML", price: 309 },
+                            { name: "FRAGRANCE OIL - AQUA LOTUS", weight: "100 ML", price: 197 },
+                            { name: "FRAGRANCE OIL - BERRY BUBBLEGUM", weight: "100 ML", price: 315 },
+                            { name: "FRAGRANCE OIL - WOOD N SPICE", weight: "100 ML", price: 315 },
+                            { name: "FRAGRANCE OIL - MANGO COCONUT", weight: "100 ML", price: 509 },
+                            { name: "FRAGRANCE OIL - DOVE (LIKE SOPE)", weight: "100 ML", price: 170 },
+                            { name: "FRAGRANCE OIL - GREEN APPLE", weight: "100 ML", price: 261 },
+                            { name: "FRAGRANCE OIL - AMBER MAJESTIQUE", weight: "100 ML", price: 242 },
+                            { name: "FRAGRANCE OIL - RASPBERRY", weight: "100 ML", price: 327 },
+                            { name: "FRAGRANCE OIL - WHITE HONEY", weight: "100 ML", price: 261 },
+                            { name: "FRAGRANCE OIL - PONDS", weight: "100 ML", price: 351 },
+                            { name: "FRAGRANCE OIL - LIRIL", weight: "100 ML", price: 230 },
+                            { name: "FRAGRANCE OIL - NAVRATNA COOL", weight: "100 ML", price: 261 },
+                            { name: "FRAGRANCE OIL - BANQUET GARDEN", weight: "100 ML", price: 327 },
+                            { name: "FRAGRANCE OIL - NIGHT QUEEN", weight: "100 ML", price: 279 },
+                            { name: "FRAGRANCE OIL - PEACHY BLUSH", weight: "100 ML", price: 260 },
+                            { name: "FRAGRANCE OIL - ROSEWOOD", weight: "100 ML", price: 315 },
+                            { name: "FRAGRANCE OIL - CANANGA (YLANG FLOWER)", weight: "100 ML", price: 197 },
+                            { name: "FRAGRANCE OIL - BLUE LAGOON", weight: "100 ML", price: 497 }
+                        ]
+                    },
+                    dried: {
+                        name: "DRIED FLOWERS & FRUIT",
+                        ingredients: [
+                            { name: "DRIED - ROSE PETALS", weight: "50 GM", price: 49 },
+                            { name: "DRIED - GREEN GYPSUM", weight: "1 BOX", price: 136 },
+                            { name: "DRIED - DARK PINK GYPSUM", weight: "1 BOX", price: 136 },
+                            { name: "DRIED - MAGENTA GYPSUM", weight: "1 BOX", price: 136 },
+                            { name: "DRIED - PURPLE GYPSUM", weight: "1 BOX", price: 136 },
+                            { name: "DRIED - YELLOW GYPSUM", weight: "1 BOX", price: 136 },
+                            { name: "DRIED - PASTEL PINK GYPSUM", weight: "1 BOX", price: 136 },
+                            { name: "DRIED - WHITE GYPSUM", weight: "1 BOX", price: 136 },
+                            { name: "DRIED - PURPLE HYDRANGEA", weight: "1 BOX", price: 249 },
+                            { name: "DRIED - CREAM WHITE HYDRANGEA", weight: "1 BOX", price: 249 },
+                            { name: "DRIED - MAGENTA HYDRANGEA", weight: "1 BOX", price: 249 },
+                            { name: "DRIED - PASTEL GREEN HYDRANGEA", weight: "1 BOX", price: 249 },
+                            { name: "DRIED - YELLOW HYDRANGEA", weight: "1 BOX", price: 249 },
+                            { name: "DRIED - ORANGE SLICE", weight: "100 GM", price: 310 }
+                        ]
+                    },
+                    stones: {
+                        name: "STONE / BEADS / SEA SHELL",
+                        ingredients: [
+                            { name: "PROP - YELLOW ORBEEZ", weight: "50 GM", price: 99 },
+                            { name: "PROP - PINK ORBEEZ", weight: "50 GM", price: 99 },
+                            { name: "PROP - BLUE ORBEEZ", weight: "50 GM", price: 99 },
+                            { name: "PROP - PURPLE ORBEEZ", weight: "50 GM", price: 99 },
+                            { name: "PROP - RED ORBEEZ", weight: "50 GM", price: 99 },
+                            { name: "PROP - GOLD FOIL SHEET", weight: "10 PCS", price: 73 },
+                            { name: "PROP - SILVER FOIL SHEET", weight: "10 PCS", price: 73 },
+                            { name: "PROP - COPPER FOIL SHEET", weight: "10 PCS", price: 73 },
+                            { name: "PROP - PEARLS", weight: "100 GM", price: 129 },
+                            { name: "PROP - SECRET MESSAGE BEADS (B&W)", weight: "100 GM", price: 123 },
+                            { name: "PROP - SECRET MESSAGE BEADS (COLOR)", weight: "100 GM", price: 123 },
+                            { name: "PROP - PURPLE AGATE STONE", weight: "200 GM", price: 134 },
+                            { name: "PROP - BLUE AGATE STONE", weight: "200 GM", price: 134 },
+                            { name: "PROP - PINK AGATE STONE", weight: "200 GM", price: 134 },
+                            { name: "PROP - YELLOW AGATE STONE", weight: "200 GM", price: 176 },
+                            { name: "PROP - RED AGATE STONE", weight: "200 GM", price: 134 },
+                            { name: "PROP - DARK PINK AGATE STONE", weight: "200 GM", price: 134 },
+                            { name: "PROP - VIOLET AGATE STONE", weight: "200 GM", price: 134 },
+                            { name: "PROP - WHITE OPAL AGATE STONE", weight: "250 GM", price: 100 },
+                            { name: "PROP - TRANSPARENT POINTER STONE", weight: "250 GM", price: 250 },
+                            { name: "PROP - TRANSPARENT STONE", weight: "250 GM", price: 80 },
+                            { name: "PROP - GOLD FIREPIT STONE", weight: "250 GM", price: 150 },
+                            { name: "PROP - SILVER CRYSTAL FIREPIT STONE", weight: "250 GM", price: 150 },
+                            { name: "PROP - PACIFIC BLUE FIREPIT STONE", weight: "250 GM", price: 150 },
+                            { name: "PROP - EMERALD GREEN FIREPIT STONE", weight: "250 GM", price: 150 },
+                            { name: "PROP - DARK BROWN FIREPIT STONE", weight: "250 GM", price: 150 },
+                            { name: "PROP - BLACK FIREPIT STONE", weight: "250 GM", price: 150 },
+                            { name: "PROP - BLUE FIREPIT STONE", weight: "250 GM", price: 150 },
+                            { name: "DRIED - GREEN MOSS", weight: "1 BOX", price: 130 },
+                            { name: "PROP - SEA SHELL MIX (SMALL)", weight: "250 GM", price: 100 },
+                            { name: "PROP - STAR FISH", weight: "28 PCS", price: 429 },
+                            { name: "PROP - NATURAL SAND", weight: "250 GM", price: 49 },
+                            { name: "PROP - WHITE SAND", weight: "250 GM", price: 49 }
+                        ]
+                    }
+                }
+            },
+            concrete: {
+                name: "MATERIAL OF CONCRETE JAR",
+                categories: {
+                    base: {
+                        name: "BASE",
+                        ingredients: [
+                            { name: "LUNITE MIX", weight: "1000 GM", price: 371 },
+                            { name: "HAKSON MATT WATER BASED SEALER", weight: "100 ML", price: 279 }
+                        ]
+                    },
+                    color: {
+                        name: "CONCRETE COLOR",
+                        ingredients: [
+                            { name: "CONCRETE COLOR - BLACK", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - RED", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - YELLOW", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - AQUA GREEN", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - FRESH GREEN", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - BLUE", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - VIOLET", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - PINK", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - ORANGE", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - TEA GREEN", weight: "30 ML", price: 65 },
+                            { name: "CONCRETE COLOR - TERACOTTA", weight: "30 ML", price: 65 }
+                        ]
+                    }
+                }
+            },
+            glass: {
+                name: "GLASSES & JAR",
+                categories: {
+                    glass_jar: {
+                        name: "GLASSES & JARS",
+                        ingredients: [
+                            { name: "GLASS - SQUARE CUBE GLASS CLEAR", weight: "5 PCS", price: 691 },
+                            { name: "GLASS - 280ML JUICE GLASS SQUARE CLEAR", weight: "12 PCS", price: 1110 },
+                            { name: "GLASS - 295 ML JUICE GLASS CYLINDRICAL CLEAR", weight: "12 PCS", price: 852 },
+                            { name: "GLASS - 280 ML SHORT GLASS CLEAR", weight: "12 PCS", price: 466 },
+                            { name: "GLASS - 180 ML SHORT GLASS CLEAR", weight: "12 PCS", price: 410 },
+                            { name: "GLASS - 120 ML SHORT GLASS CLEAR", weight: "12 PCS", price: 350 },
+                            { name: "GLASS - 400 ML SHORT GLASS JAR CLEAR", weight: "6 PCS", price: 580 },
+                            { name: "GLASS - 90 ML TEA GLASS CLEAR", weight: "12 PCS", price: 218 },
+                            { name: "JAR - 100 ML YANKEEN JAR CLEAR", weight: "12 PCS", price: 324 },
+                            { name: "JAR - 200 ML MOUSSE JAR CLEAR", weight: "12 PCS", price: 350 },
+                            { name: "JAR - 270 ML WOODEN LID JAR CLEAR", weight: "6 PCS", price: 900 },
+                            { name: "JAR - 100 ML CROWN JAR CLEAR", weight: "5 PCS", price: 419 }
+                        ]
+                    }
+                }
+            },
+            packaging: {
+                name: "MATERIAL OF PACKAGING, LABLE & CARD",
+                categories: {
+                    box_tape_wrap: {
+                        name: "BOX, TAPE & WRAP",
+                        ingredients: [
+                            { name: "PACKING BOX - 5 x 5 x 5 BROWN CORRUGATED BOX", weight: "50 PCS", price: 398 },
+                            { name: "PACKING BOX - 5 x 4 x 3.5 BROWN CORRUGATED BOX", weight: "50 PCS", price: 348 },
+                            { name: "PACKING BOX - 6 x 6 x 6 BROWN CORRUGATED BOX", weight: "25 PCS", price: 328 },
+                            { name: "PACKING BOX - 6 x 4 x 4 BROWN CORRUGATED BOX", weight: "50 PCS", price: 348 },
+                            { name: "TAPE - 10 in FRAGILE TAPE", weight: "1 PCS", price: 0.24 },
+                            { name: "TAPE - 10 in TRANSPARENT CELLO TAPE", weight: "1 PCS", price: 0.23 },
+                            { name: "WRAP - 1 sqft BUBBLE WARP", weight: "1 PCS", price: 3.5 },                          
+                        ]
+                    },
+                    label_gift_card: {
+                        name: "LABLE, GIFT & CARD",
+                        ingredients: [
+                            { name: "LABLE - A4 SIZE PAPER WITH PRINT", weight: "500 PCS", price: 1500 },
+                            { name: "LABLE - 42mmx23mm PRICE CODE LABLE WITH PRINT", weight: "1625 PCS", price: 342 },
+                            { name: "LABLE - 70mmx37mm LATTE LABLE WITH PRINT", weight: "600 PCS", price: 492 },
+                            { name: "LABLE - 2 in WHITE MAAT BRANDING ROUND LABLE", weight: "100 PCS", price: 275 },
+                            { name: "CARD - THANK YOU CARD WITH CANDLE CARE", weight: "100 PCS", price: 388 },
+                            { name: "GIFT - SEASONAL GIFT ITEM (T&C ABOVE ₹500)", weight: "1 PCS", price: 10 }
+                        ]
+                    }
+                }
+            }
+        };
+
+        // Load materials data from localStorage or use initial data
+        let materialsData = JSON.parse(localStorage.getItem('materialsData')) || initialMaterialsData;
+
+        // DOM Elements
+        const materialGroupEl = document.getElementById('material-group');
+        const categoryEl = document.getElementById('category');
+        const ingredientEl = document.getElementById('ingredient');
+        const quantityEl = document.getElementById('quantity');
+        const unitInfoEl = document.getElementById('unit-info');
+        const addBtn = document.getElementById('add-btn');
+        const suggestionBox = document.getElementById('suggestion-box');
+        const fragranceAmount = document.getElementById('fragrance-amount');
+        const ingredientsList = document.getElementById('ingredients-list');
+        const totalEl = document.getElementById('total');
+        const recommendedEl = document.getElementById('recommended');
+        const toppingWaxEl = document.getElementById('topping-wax');
+        const toppingWaxQtyEl = document.getElementById('topping-wax-qty');
+        const toppingColorEl = document.getElementById('topping-color');
+        const toppingColorQtyEl = document.getElementById('topping-color-qty');
+        const addToppingWaxBtn = document.getElementById('add-topping-wax');
+        const addToppingColorBtn = document.getElementById('add-topping-color');
+        const recipeNameEl = document.getElementById('recipe-name');
+        const saveRecipeBtn = document.getElementById('save-recipe-btn');
+        const recipeListEl = document.getElementById('recipe-list');
+        const recipeDetailEl = document.getElementById('recipe-detail');
+        const detailNameEl = document.getElementById('detail-name');
+        const detailDateEl = document.getElementById('detail-date');
+        const detailItemsEl = document.getElementById('detail-items');
+        const detailTotalEl = document.getElementById('detail-total');
+        const detailRecommendedEl = document.getElementById('detail-recommended');
+        const closeDetailBtn = document.getElementById('close-detail');
+        const importRecipesEl = document.getElementById('import-recipes');
+        const exportRecipesEl = document.getElementById('export-recipes');
+        const importMaterialsEl = document.getElementById('import-materials');
+        const exportMaterialsEl = document.getElementById('export-materials');
+        
+        // Material Management Elements
+        const groupKeyEl = document.getElementById('group-key');
+        const groupNameEl = document.getElementById('group-name');
+        const addGroupBtn = document.getElementById('add-group');
+        const updateGroupBtn = document.getElementById('update-group');
+        const cancelGroupBtn = document.getElementById('cancel-group');
+        const groupsListEl = document.getElementById('groups-list');
+        
+        const categoryGroupEl = document.getElementById('category-group');
+        const categoryKeyEl = document.getElementById('category-key');
+        const categoryNameEl = document.getElementById('category-name');
+        const addCategoryBtn = document.getElementById('add-category');
+        const updateCategoryBtn = document.getElementById('update-category');
+        const cancelCategoryBtn = document.getElementById('cancel-category');
+        const categoriesListEl = document.getElementById('categories-list');
+        
+        const ingredientGroupEl = document.getElementById('ingredient-group');
+        const ingredientCategoryEl = document.getElementById('ingredient-category');
+        const ingredientNameEl = document.getElementById('ingredient-name');
+        const ingredientWeightEl = document.getElementById('ingredient-weight');
+        const ingredientPriceEl = document.getElementById('ingredient-price');
+        const addIngredientBtn = document.getElementById('add-ingredient');
+        const updateIngredientBtn = document.getElementById('update-ingredient');
+        const cancelIngredientBtn = document.getElementById('cancel-ingredient');
+        const ingredientsListManagementEl = document.getElementById('ingredients-list-management');
+        
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        
+        // State
+        let selectedMaterials = [];
+        let currentUnit = "";
+        let savedRecipes = JSON.parse(localStorage.getItem('savedRecipes')) || [];
+        let currentEditGroupKey = null;
+        let currentEditCategoryKey = null;
+        let currentEditIngredientIndex = null;
+        
+        // Initialize
+        function init() {
+            populateMaterialGroups();
+            updateIngredientsList();
+            updateRecipeList();
+            populateManagementGroups();
+            populateMaterialManagementLists();
+            setupEventListeners();
+        }
+        
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Calculator Event Listeners
+            materialGroupEl.addEventListener('change', handleMaterialGroupChange);
+            categoryEl.addEventListener('change', handleCategoryChange);
+            ingredientEl.addEventListener('change', handleIngredientChange);
+            quantityEl.addEventListener('input', handleQuantityInput);
+            addBtn.addEventListener('click', handleAddIngredient);
+            addToppingWaxBtn.addEventListener('click', handleAddToppingWax);
+            addToppingColorBtn.addEventListener('click', handleAddToppingColor);
+            saveRecipeBtn.addEventListener('click', saveRecipe);
+            closeDetailBtn.addEventListener('click', closeRecipeDetail);
+            
+            // Recipe Import/Export
+            importRecipesEl.addEventListener('change', handleImportRecipes);
+            exportRecipesEl.addEventListener('click', exportRecipes);
+            
+            // Material Import/Export
+            importMaterialsEl.addEventListener('change', handleImportMaterials);
+            exportMaterialsEl.addEventListener('click', exportMaterials);
+            
+            // Material Management
+            addGroupBtn.addEventListener('click', addGroup);
+            updateGroupBtn.addEventListener('click', updateGroup);
+            cancelGroupBtn.addEventListener('click', cancelGroupEdit);
+            
+            addCategoryBtn.addEventListener('click', addCategory);
+            updateCategoryBtn.addEventListener('click', updateCategory);
+            cancelCategoryBtn.addEventListener('click', cancelCategoryEdit);
+            
+            addIngredientBtn.addEventListener('click', addIngredient);
+            updateIngredientBtn.addEventListener('click', updateIngredient);
+            cancelIngredientBtn.addEventListener('click', cancelIngredientEdit);
+            
+            ingredientGroupEl.addEventListener('change', handleIngredientGroupChange);
+            categoryGroupEl.addEventListener('change', handleCategoryGroupChange);
+            
+            // Tab Switching
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.getAttribute('data-tab');
+                    switchTab(tab);
+                });
+            });
+        }
+        
+        // Populate Material Groups
+        function populateMaterialGroups() {
+            materialGroupEl.innerHTML = '<option value="">Select a material group</option>';
+            toppingWaxEl.innerHTML = '<option value="">Select a wax for topping</option>';
+            toppingColorEl.innerHTML = '<option value="">Select a color for topping</option>';
+            
+            for (const groupKey in materialsData) {
+                const group = materialsData[groupKey];
+                const option = document.createElement('option');
+                option.value = groupKey;
+                option.textContent = group.name;
+                materialGroupEl.appendChild(option);
+                
+                // Add wax options for topping
+                if (groupKey === 'candle') {
+                    const waxCategory = group.categories.wax;
+                    if (waxCategory) {
+                        waxCategory.ingredients.forEach(ingredient => {
+                            const waxOption = document.createElement('option');
+                            waxOption.value = ingredient.name;
+                            waxOption.textContent = ingredient.name;
+                            toppingWaxEl.appendChild(waxOption);
+                        });
+                    }
+                    
+                    // Add color options for topping
+                    const dyeCategory = group.categories.dye;
+                    const micaCategory = group.categories.mica;
+                    
+                    if (dyeCategory) {
+                        dyeCategory.ingredients.forEach(ingredient => {
+                            const colorOption = document.createElement('option');
+                            colorOption.value = ingredient.name;
+                            colorOption.textContent = ingredient.name;
+                            toppingColorEl.appendChild(colorOption);
+                        });
+                    }
+                    
+                    if (micaCategory) {
+                        micaCategory.ingredients.forEach(ingredient => {
+                            const colorOption = document.createElement('option');
+                            colorOption.value = ingredient.name;
+                            colorOption.textContent = ingredient.name;
+                            toppingColorEl.appendChild(colorOption);
+                        });
+                    }
+                }
+            }
+        }
+        
+        // Populate Categories based on selected Group
+        function populateCategories(groupKey) {
+            categoryEl.innerHTML = '<option value="">Select a category</option>';
+            
+            if (materialsData[groupKey]) {
+                const categories = materialsData[groupKey].categories;
+                for (const categoryKey in categories) {
+                    const category = categories[categoryKey];
+                    const option = document.createElement('option');
+                    option.value = categoryKey;
+                    option.textContent = category.name;
+                    categoryEl.appendChild(option);
+                }
+                
+                categoryEl.disabled = false;
+            } else {
+                categoryEl.disabled = true;
+                ingredientEl.disabled = true;
+                quantityEl.disabled = true;
+            }
+        }
+        
+        // Populate Ingredients based on selected Group and Category
+        function populateIngredients(groupKey, categoryKey) {
+            ingredientEl.innerHTML = '<option value="">Select an ingredient</option>';
+            
+            if (materialsData[groupKey] && materialsData[groupKey].categories[categoryKey]) {
+                const ingredients = materialsData[groupKey].categories[categoryKey].ingredients;
+                ingredients.forEach(ingredient => {
+                    const option = document.createElement('option');
+                    option.value = ingredient.name;
+                    option.textContent = ingredient.name;
+                    ingredientEl.appendChild(option);
+                });
+                
+                ingredientEl.disabled = false;
+            } else {
+                ingredientEl.disabled = true;
+                quantityEl.disabled = true;
+            }
+        }
+        
+        // Event Handlers
+        function handleMaterialGroupChange() {
+            const groupKey = this.value;
+            populateCategories(groupKey);
+            suggestionBox.style.display = 'none';
+        }
+        
+        function handleCategoryChange() {
+            const groupKey = materialGroupEl.value;
+            const categoryKey = this.value;
+            populateIngredients(groupKey, categoryKey);
+        }
+        
+        function handleIngredientChange() {
+            const groupKey = materialGroupEl.value;
+            const categoryKey = categoryEl.value;
+            
+            if (groupKey && categoryKey && this.value) {
+                const ingredients = materialsData[groupKey].categories[categoryKey].ingredients;
+                const ingredient = ingredients.find(i => i.name === this.value);
+                
+                if (ingredient) {
+                    const weightParts = ingredient.weight.split(' ');
+                    currentUnit = weightParts.slice(1).join(' ');
+                    unitInfoEl.textContent = `Unit: ${currentUnit}`;
+                    quantityEl.disabled = false;
+                    quantityEl.placeholder = `Enter quantity in ${currentUnit}`;
+                }
+            } else {
+                quantityEl.disabled = true;
+                unitInfoEl.textContent = "Unit will appear after selecting ingredient";
+            }
+            
+            quantityEl.value = '';
+        }
+        
+        function handleQuantityInput() {
+            const groupKey = materialGroupEl.value;
+            const categoryKey = categoryEl.value;
+            
+            if (groupKey === 'candle' && categoryKey === 'wax') {
+                const qty = parseFloat(this.value) || 0;
+                const fragranceQty = (qty * 0.06).toFixed(2);
+                fragranceAmount.textContent = fragranceQty;
+                suggestionBox.style.display = 'block';
+            } else {
+                suggestionBox.style.display = 'none';
+            }
+        }
+        
+        function handleAddIngredient() {
+            const groupKey = materialGroupEl.value;
+            const categoryKey = categoryEl.value;
+            const ingredientName = ingredientEl.value;
+            const qty = parseFloat(quantityEl.value);
+            
+            if (!groupKey || !categoryKey || !ingredientName || isNaN(qty) || qty <= 0) {
+                alert('Please select all fields and enter a valid quantity');
+                return;
+            }
+            
+            addIngredientToCalculation(groupKey, categoryKey, ingredientName, qty);
+            
+            // Reset form
+            materialGroupEl.value = '';
+            categoryEl.innerHTML = '<option value="">Select a category first</option>';
+            categoryEl.disabled = true;
+            ingredientEl.innerHTML = '<option value="">Select an ingredient</option>';
+            ingredientEl.disabled = true;
+            quantityEl.value = '';
+            quantityEl.disabled = true;
+            unitInfoEl.textContent = "Unit will appear after selecting ingredient";
+            suggestionBox.style.display = 'none';
+        }
+        
+        function handleAddToppingWax() {
+            const wax = toppingWaxEl.value;
+            const qty = parseFloat(toppingWaxQtyEl.value);
+            
+            if (!wax || isNaN(qty) || qty <= 0) {
+                alert('Please select a wax and enter a valid quantity');
+                return;
+            }
+            
+            // Find the wax in the data
+            let waxData = null;
+            for (const groupKey in materialsData) {
+                if (groupKey === 'candle') {
+                    const waxCategory = materialsData[groupKey].categories.wax;
+                    if (waxCategory) {
+                        waxData = waxCategory.ingredients.find(i => i.name === wax);
+                        if (waxData) break;
+                    }
+                }
+            }
+            
+            if (!waxData) return;
+            
+            // Add with "TOPPING" prefix
+            const material = {
+                group: "CANDLE TOPPING",
+                category: "WAX",
+                name: "TOPPING: " + waxData.name,
+                weight: waxData.weight,
+                qty: qty,
+                unit: "GM",
+                price: waxData.price,
+                total: (waxData.price / 1000) * qty
+            };
+            
+            selectedMaterials.push(material);
+            updateIngredientsList();
+            updateTotalCost();
+            
+            // Reset form
+            toppingWaxEl.value = '';
+            toppingWaxQtyEl.value = '';
+        }
+        
+        function handleAddToppingColor() {
+            const color = toppingColorEl.value;
+            const qty = parseFloat(toppingColorQtyEl.value);
+            
+            if (!color || isNaN(qty) || qty <= 0) {
+                alert('Please select a color and enter a valid quantity');
+                return;
+            }
+            
+            // Find the color in the data (check both dye and mica)
+            let colorData = null;
+            for (const groupKey in materialsData) {
+                if (groupKey === 'candle') {
+                    const dyeCategory = materialsData[groupKey].categories.dye;
+                    const micaCategory = materialsData[groupKey].categories.mica;
+                    
+                    if (dyeCategory) {
+                        colorData = dyeCategory.ingredients.find(i => i.name === color);
+                    }
+                    
+                    if (!colorData && micaCategory) {
+                        colorData = micaCategory.ingredients.find(i => i.name === color);
+                    }
+                    
+                    if (colorData) break;
+                }
+            }
+            
+            if (!colorData) return;
+            
+            // Extract numeric value from weight string
+            const weightParts = colorData.weight.split(' ');
+            const weightValue = parseFloat(weightParts[0]);
+            
+            // Add with "TOPPING" prefix
+            const material = {
+                group: "CANDLE TOPPING",
+                category: "COLOR",
+                name: "TOPPING: " + colorData.name,
+                weight: colorData.weight,
+                qty: qty,
+                unit: "GM",
+                price: colorData.price,
+                total: (colorData.price / weightValue) * qty
+            };
+            
+            selectedMaterials.push(material);
+            updateIngredientsList();
+            updateTotalCost();
+            
+            // Reset form
+            toppingColorEl.value = '';
+            toppingColorQtyEl.value = '';
+        }
+        
+        function handleImportRecipes(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedRecipes = JSON.parse(e.target.result);
+                    savedRecipes = importedRecipes;
+                    localStorage.setItem('savedRecipes', JSON.stringify(savedRecipes));
+                    updateRecipeList();
+                    alert('Recipes imported successfully!');
+                } catch (error) {
+                    alert('Error importing recipes: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = ''; // Reset input
+        }
+        
+        function exportRecipes() {
+            if (savedRecipes.length === 0) {
+                alert('No recipes to export');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(savedRecipes, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = 'candle_recipes.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+        
+        function handleImportMaterials(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    materialsData = importedData;
+                    localStorage.setItem('materialsData', JSON.stringify(materialsData));
+                    populateMaterialGroups();
+                    populateManagementGroups();
+                    populateMaterialManagementLists();
+                    alert('Material database imported successfully!');
+                } catch (error) {
+                    alert('Error importing material database: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = ''; // Reset input
+        }
+        
+        function exportMaterials() {
+            const dataStr = JSON.stringify(materialsData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = 'candle_materials.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+        
+        // Material Management Functions
+        function populateManagementGroups() {
+            categoryGroupEl.innerHTML = '<option value="">Select Group</option>';
+            ingredientGroupEl.innerHTML = '<option value="">Select Group</option>';
+            
+            for (const groupKey in materialsData) {
+                const group = materialsData[groupKey];
+                
+                const option1 = document.createElement('option');
+                option1.value = groupKey;
+                option1.textContent = group.name;
+                categoryGroupEl.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = groupKey;
+                option2.textContent = group.name;
+                ingredientGroupEl.appendChild(option2);
+            }
+        }
+        
+        function handleCategoryGroupChange() {
+            const groupKey = this.value;
+            ingredientCategoryEl.innerHTML = '<option value="">Select Category</option>';
+            
+            if (groupKey && materialsData[groupKey]) {
+                const categories = materialsData[groupKey].categories;
+                for (const categoryKey in categories) {
+                    const category = categories[categoryKey];
+                    const option = document.createElement('option');
+                    option.value = categoryKey;
+                    option.textContent = category.name;
+                    ingredientCategoryEl.appendChild(option);
+                }
+                
+                ingredientCategoryEl.disabled = false;
+            } else {
+                ingredientCategoryEl.disabled = true;
+            }
+        }
+        
+        function handleIngredientGroupChange() {
+            const groupKey = this.value;
+            ingredientCategoryEl.innerHTML = '<option value="">Select Category</option>';
+            
+            if (groupKey && materialsData[groupKey]) {
+                const categories = materialsData[groupKey].categories;
+                for (const categoryKey in categories) {
+                    const category = categories[categoryKey];
+                    const option = document.createElement('option');
+                    option.value = categoryKey;
+                    option.textContent = category.name;
+                    ingredientCategoryEl.appendChild(option);
+                }
+                
+                ingredientCategoryEl.disabled = false;
+            } else {
+                ingredientCategoryEl.disabled = true;
+            }
+        }
+        
+        function addGroup() {
+            const key = groupKeyEl.value.trim();
+            const name = groupNameEl.value.trim();
+            
+            if (!key || !name) {
+                alert('Please enter both key and name');
+                return;
+            }
+            
+            if (materialsData[key]) {
+                alert('Group key already exists');
+                return;
+            }
+            
+            materialsData[key] = {
+                name: name,
+                categories: {}
+            };
+            
+            saveMaterialsData();
+            clearGroupForm();
+            populateMaterialManagementLists();
+            populateMaterialGroups();
+            populateManagementGroups();
+        }
+        
+        function editGroup(groupKey) {
+            const group = materialsData[groupKey];
+            if (!group) return;
+            
+            groupKeyEl.value = groupKey;
+            groupNameEl.value = group.name;
+            
+            groupKeyEl.disabled = true;
+            addGroupBtn.style.display = 'none';
+            updateGroupBtn.style.display = 'inline-block';
+            cancelGroupBtn.style.display = 'inline-block';
+            
+            currentEditGroupKey = groupKey;
+        }
+        
+        function updateGroup() {
+            if (!currentEditGroupKey) return;
+            
+            const name = groupNameEl.value.trim();
+            if (!name) {
+                alert('Please enter a group name');
+                return;
+            }
+            
+            materialsData[currentEditGroupKey].name = name;
+            saveMaterialsData();
+            clearGroupForm();
+            populateMaterialManagementLists();
+            populateMaterialGroups();
+            populateManagementGroups();
+        }
+        
+        function deleteGroup(groupKey) {
+            if (!confirm('Are you sure you want to delete this group? This will delete all categories and ingredients under it.')) {
+                return;
+            }
+            
+            delete materialsData[groupKey];
+            saveMaterialsData();
+            populateMaterialManagementLists();
+            populateMaterialGroups();
+            populateManagementGroups();
+        }
+        
+        function cancelGroupEdit() {
+            clearGroupForm();
+        }
+        
+        function clearGroupForm() {
+            groupKeyEl.value = '';
+            groupNameEl.value = '';
+            groupKeyEl.disabled = false;
+            addGroupBtn.style.display = 'inline-block';
+            updateGroupBtn.style.display = 'none';
+            cancelGroupBtn.style.display = 'none';
+            currentEditGroupKey = null;
+        }
+        
+        function addCategory() {
+            const groupKey = categoryGroupEl.value;
+            const key = categoryKeyEl.value.trim();
+            const name = categoryNameEl.value.trim();
+            
+            if (!groupKey || !key || !name) {
+                alert('Please select a group and enter both key and name');
+                return;
+            }
+            
+            if (!materialsData[groupKey]) {
+                alert('Selected group does not exist');
+                return;
+            }
+            
+            if (materialsData[groupKey].categories[key]) {
+                alert('Category key already exists in this group');
+                return;
+            }
+            
+            materialsData[groupKey].categories[key] = {
+                name: name,
+                ingredients: []
+            };
+            
+            saveMaterialsData();
+            clearCategoryForm();
+            populateMaterialManagementLists();
+            populateMaterialGroups();
+        }
+        
+        function editCategory(groupKey, categoryKey) {
+            const category = materialsData[groupKey]?.categories[categoryKey];
+            if (!category) return;
+            
+            categoryGroupEl.value = groupKey;
+            categoryKeyEl.value = categoryKey;
+            categoryNameEl.value = category.name;
+            
+            categoryKeyEl.disabled = true;
+            addCategoryBtn.style.display = 'none';
+            updateCategoryBtn.style.display = 'inline-block';
+            cancelCategoryBtn.style.display = 'inline-block';
+            
+            currentEditCategoryKey = { groupKey, categoryKey };
+        }
+        
+        function updateCategory() {
+            if (!currentEditCategoryKey) return;
+            
+            const name = categoryNameEl.value.trim();
+            if (!name) {
+                alert('Please enter a category name');
+                return;
+            }
+            
+            materialsData[currentEditCategoryKey.groupKey].categories[currentEditCategoryKey.categoryKey].name = name;
+            saveMaterialsData();
+            clearCategoryForm();
+            populateMaterialManagementLists();
+            populateMaterialGroups();
+        }
+        
+        function deleteCategory(groupKey, categoryKey) {
+            if (!confirm('Are you sure you want to delete this category? This will delete all ingredients under it.')) {
+                return;
+            }
+            
+            if (materialsData[groupKey]?.categories[categoryKey]) {
+                delete materialsData[groupKey].categories[categoryKey];
+                saveMaterialsData();
+                populateMaterialManagementLists();
+                populateMaterialGroups();
+            }
+        }
+        
+        function cancelCategoryEdit() {
+            clearCategoryForm();
+        }
+        
+        function clearCategoryForm() {
+            categoryGroupEl.value = '';
+            categoryKeyEl.value = '';
+            categoryNameEl.value = '';
+            categoryKeyEl.disabled = false;
+            addCategoryBtn.style.display = 'inline-block';
+            updateCategoryBtn.style.display = 'none';
+            cancelCategoryBtn.style.display = 'none';
+            currentEditCategoryKey = null;
+        }
+        
+        function addIngredient() {
+            const groupKey = ingredientGroupEl.value;
+            const categoryKey = ingredientCategoryEl.value;
+            const name = ingredientNameEl.value.trim();
+            const weight = ingredientWeightEl.value.trim();
+            const price = parseFloat(ingredientPriceEl.value);
+            
+            if (!groupKey || !categoryKey || !name || !weight || isNaN(price) || price <= 0) {
+                alert('Please fill all fields with valid data');
+                return;
+            }
+            
+            if (!materialsData[groupKey]?.categories[categoryKey]) {
+                alert('Selected group or category does not exist');
+                return;
+            }
+            
+            materialsData[groupKey].categories[categoryKey].ingredients.push({
+                name: name,
+                weight: weight,
+                price: price
+            });
+            
+            saveMaterialsData();
+            clearIngredientForm();
+            populateMaterialManagementLists();
+            populateMaterialGroups();
+        }
+        
+        function editIngredient(groupKey, categoryKey, index) {
+            const ingredient = materialsData[groupKey]?.categories[categoryKey]?.ingredients[index];
+            if (!ingredient) return;
+            
+            ingredientGroupEl.value = groupKey;
+            handleIngredientGroupChange(); // Trigger to populate categories
+            setTimeout(() => {
+                ingredientCategoryEl.value = categoryKey;
+                ingredientNameEl.value = ingredient.name;
+                ingredientWeightEl.value = ingredient.weight;
+                ingredientPriceEl.value = ingredient.price;
+                
+                addIngredientBtn.style.display = 'none';
+                updateIngredientBtn.style.display = 'inline-block';
+                cancelIngredientBtn.style.display = 'inline-block';
+                
+                currentEditIngredientIndex = { groupKey, categoryKey, index };
+            }, 100);
+        }
+        
+        function updateIngredient() {
+            if (!currentEditIngredientIndex) return;
+            
+            const { groupKey, categoryKey, index } = currentEditIngredientIndex;
+            const name = ingredientNameEl.value.trim();
+            const weight = ingredientWeightEl.value.trim();
+            const price = parseFloat(ingredientPriceEl.value);
+            
+            if (!name || !weight || isNaN(price) || price <= 0) {
+                alert('Please fill all fields with valid data');
+                return;
+            }
+            
+            if (materialsData[groupKey]?.categories[categoryKey]?.ingredients[index]) {
+                materialsData[groupKey].categories[categoryKey].ingredients[index] = {
+                    name: name,
+                    weight: weight,
+                    price: price
+                };
+                
+                saveMaterialsData();
+                clearIngredientForm();
+                populateMaterialManagementLists();
+                populateMaterialGroups();
+            }
+        }
+        
+        function deleteIngredient(groupKey, categoryKey, index) {
+            if (!confirm('Are you sure you want to delete this ingredient?')) {
+                return;
+            }
+            
+            if (materialsData[groupKey]?.categories[categoryKey]?.ingredients[index]) {
+                materialsData[groupKey].categories[categoryKey].ingredients.splice(index, 1);
+                saveMaterialsData();
+                populateMaterialManagementLists();
+                populateMaterialGroups();
+            }
+        }
+        
+        function cancelIngredientEdit() {
+            clearIngredientForm();
+        }
+        
+        function clearIngredientForm() {
+            ingredientGroupEl.value = '';
+            ingredientCategoryEl.value = '';
+            ingredientCategoryEl.disabled = true;
+            ingredientNameEl.value = '';
+            ingredientWeightEl.value = '';
+            ingredientPriceEl.value = '';
+            addIngredientBtn.style.display = 'inline-block';
+            updateIngredientBtn.style.display = 'none';
+            cancelIngredientBtn.style.display = 'none';
+            currentEditIngredientIndex = null;
+        }
+        
+        function switchTab(tab) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Deactivate all tab buttons
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activate selected tab
+            document.getElementById(`${tab}-tab`).classList.add('active');
+            document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+        }
+        
+        function populateMaterialManagementLists() {
+            // Populate Groups
+            groupsListEl.innerHTML = '';
+            for (const groupKey in materialsData) {
+                const group = materialsData[groupKey];
+                
+                const item = document.createElement('div');
+                item.className = 'material-item';
+                item.innerHTML = `
+                    <div>
+                        <strong>${group.name}</strong>
+                        <div>Key: ${groupKey}</div>
+                    </div>
+                    <div class="material-actions">
+                        <button class="action-btn edit-btn" data-group="${groupKey}">Edit</button>
+                        <button class="action-btn delete-btn" data-group="${groupKey}">Delete</button>
+                    </div>
+                `;
+                
+                groupsListEl.appendChild(item);
+            }
+            
+            // Add event listeners for group actions
+            groupsListEl.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const groupKey = btn.getAttribute('data-group');
+                    editGroup(groupKey);
+                });
+            });
+            
+            groupsListEl.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const groupKey = btn.getAttribute('data-group');
+                    deleteGroup(groupKey);
+                });
+            });
+            
+            // Populate Categories
+            categoriesListEl.innerHTML = '';
+            for (const groupKey in materialsData) {
+                const group = materialsData[groupKey];
+                for (const categoryKey in group.categories) {
+                    const category = group.categories[categoryKey];
+                    
+                    const item = document.createElement('div');
+                    item.className = 'material-item';
+                    item.innerHTML = `
+                        <div>
+                            <strong>${category.name}</strong>
+                            <div>Group: ${group.name}, Key: ${categoryKey}</div>
+                        </div>
+                        <div class="material-actions">
+                            <button class="action-btn edit-btn" data-group="${groupKey}" data-category="${categoryKey}">Edit</button>
+                            <button class="action-btn delete-btn" data-group="${groupKey}" data-category="${categoryKey}">Delete</button>
+                        </div>
+                    `;
+                    
+                    categoriesListEl.appendChild(item);
+                }
+            }
+            
+            // Add event listeners for category actions
+            categoriesListEl.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const groupKey = btn.getAttribute('data-group');
+                    const categoryKey = btn.getAttribute('data-category');
+                    editCategory(groupKey, categoryKey);
+                });
+            });
+            
+            categoriesListEl.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const groupKey = btn.getAttribute('data-group');
+                    const categoryKey = btn.getAttribute('data-category');
+                    deleteCategory(groupKey, categoryKey);
+                });
+            });
+            
+            // Populate Ingredients
+            ingredientsListManagementEl.innerHTML = '';
+            for (const groupKey in materialsData) {
+                const group = materialsData[groupKey];
+                for (const categoryKey in group.categories) {
+                    const category = group.categories[categoryKey];
+                    category.ingredients.forEach((ingredient, index) => {
+                        const item = document.createElement('div');
+                        item.className = 'material-item';
+                        item.innerHTML = `
+                            <div>
+                                <strong>${ingredient.name}</strong>
+                                <div>${ingredient.weight} @ ₹${ingredient.price}</div>
+                                <div>${group.name} > ${category.name}</div>
+                            </div>
+                            <div class="material-actions">
+                                <button class="action-btn edit-btn" data-group="${groupKey}" data-category="${categoryKey}" data-index="${index}">Edit</button>
+                                <button class="action-btn delete-btn" data-group="${groupKey}" data-category="${categoryKey}" data-index="${index}">Delete</button>
+                            </div>
+                        `;
+                        
+                        ingredientsListManagementEl.appendChild(item);
+                    });
+                }
+            }
+            
+            // Add event listeners for ingredient actions
+            ingredientsListManagementEl.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const groupKey = btn.getAttribute('data-group');
+                    const categoryKey = btn.getAttribute('data-category');
+                    const index = parseInt(btn.getAttribute('data-index'));
+                    editIngredient(groupKey, categoryKey, index);
+                });
+            });
+            
+            ingredientsListManagementEl.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const groupKey = btn.getAttribute('data-group');
+                    const categoryKey = btn.getAttribute('data-category');
+                    const index = parseInt(btn.getAttribute('data-index'));
+                    deleteIngredient(groupKey, categoryKey, index);
+                });
+            });
+        }
+        
+        function saveMaterialsData() {
+            localStorage.setItem('materialsData', JSON.stringify(materialsData));
+        }
+        
+        // Core Calculator Functions
+        function addIngredientToCalculation(groupKey, categoryKey, ingredientName, qty) {
+            const categoryData = materialsData[groupKey].categories[categoryKey];
+            const ingredient = categoryData.ingredients.find(i => i.name === ingredientName);
+            
+            if (!ingredient) return;
+            
+            // Extract numeric value and unit from weight string
+            const weightParts = ingredient.weight.split(' ');
+            const weightValue = parseFloat(weightParts[0]);
+            const weightUnit = weightParts.slice(1).join(' ');
+            
+            // Calculate price per unit
+            const pricePerUnit = ingredient.price / weightValue;
+            const totalCost = pricePerUnit * qty;
+            
+            // Add to selected materials
+            const material = {
+                group: materialsData[groupKey].name,
+                category: categoryData.name,
+                name: ingredient.name,
+                weight: ingredient.weight,
+                qty: qty,
+                unit: weightUnit,
+                price: ingredient.price,
+                total: totalCost
+            };
+            
+            selectedMaterials.push(material);
+            updateIngredientsList();
+            updateTotalCost();
+        }
+        
+        function getCategoryClass(category) {
+            if (category.includes("WAX")) return "wax-category";
+            if (category.includes("WICK")) return "wick-category";
+            if (category.includes("DYE")) return "dye-category";
+            if (category.includes("MICA")) return "mica-category";
+            if (category.includes("GLITTER")) return "glitter-category";
+            if (category.includes("FRAGRANCE")) return "fragrance-category";
+            if (category.includes("DRIED")) return "dried-category";
+            if (category.includes("STONE")) return "stone-category";
+            if (category.includes("BASE")) return "base-category";
+            if (category.includes("COLOR")) return "color-category";
+            if (category.includes("GLASS")) return "glass-category";
+            if (category.includes("PACKAGING")) return "packaging-category";
+            if (category.includes("GIFT")) return "gift-category";
+            if (category.includes("TOPPING")) return "topping-category";
+            return "";
+        }
+        
+        function updateIngredientsList() {
+            if (selectedMaterials.length === 0) {
+                ingredientsList.innerHTML = '<div class="empty-state"><p>No ingredients added yet. Start by selecting materials.</p></div>';
+                return;
+            }
+            
+            ingredientsList.innerHTML = '';
+            
+            selectedMaterials.forEach((material, index) => {
+                const item = document.createElement('div');
+                item.className = 'ingredient-item';
+                
+                const categoryClass = getCategoryClass(material.category);
+                const categoryIndicator = categoryClass ? 
+                    `<span class="category-indicator ${categoryClass}">${material.category}</span>` : '';
+                
+                item.innerHTML = `
+                    <div class="ingredient-info">
+                        <div class="ingredient-name">${material.name}${categoryIndicator}</div>
+                        <div class="ingredient-details">
+                            <span><i class="fas fa-weight-hanging"></i> ${material.qty} ${material.unit}</span>
+                            <span><i class="fas fa-box"></i> ${material.weight} @ ₹${material.price}</span>
+                        </div>
+                    </div>
+                    <div class="ingredient-price">₹${material.total.toFixed(2)}</div>
+                    <button class="remove-btn" data-index="${index}">X</button>
+                `;
+                ingredientsList.appendChild(item);
+            });
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    selectedMaterials.splice(index, 1);
+                    updateIngredientsList();
+                    updateTotalCost();
+                });
+            });
+        }
+        
+        function updateTotalCost() {
+            const total = selectedMaterials.reduce((sum, material) => sum + material.total, 0);
+            totalEl.textContent = total.toFixed(2);
+            
+            // Calculate recommended selling price (total + 50%)
+            const recommended = total * 1.5;
+            recommendedEl.textContent = recommended.toFixed(2);
+        }
+        
+        function saveRecipe() {
+            const recipeName = recipeNameEl.value.trim();
+            
+            if (!recipeName) {
+                alert('Please enter a recipe name');
+                return;
+            }
+            
+            if (selectedMaterials.length === 0) {
+                alert('Please add ingredients before saving the recipe');
+                return;
+            }
+            
+            const recipe = {
+                name: recipeName,
+                date: new Date().toLocaleDateString(),
+                items: [...selectedMaterials],
+                total: parseFloat(totalEl.textContent),
+                recommended: parseFloat(recommendedEl.textContent)
+            };
+            
+            // Add to saved recipes
+            savedRecipes.push(recipe);
+            
+            // Save to localStorage
+            localStorage.setItem('savedRecipes', JSON.stringify(savedRecipes));
+            
+            // Update UI
+            updateRecipeList();
+            
+            // Clear input
+            recipeNameEl.value = '';
+            
+            alert('Recipe saved successfully!');
+        }
+        
+        function updateRecipeList() {
+            recipeListEl.innerHTML = '';
+            
+            if (savedRecipes.length === 0) {
+                recipeListEl.innerHTML = '<div class="empty-state"><p>No recipes saved yet. Create a recipe and save it above.</p></div>';
+                return;
+            }
+            
+            savedRecipes.forEach((recipe, index) => {
+                const card = document.createElement('div');
+                card.className = 'recipe-card';
+                card.innerHTML = `
+                    <button class="delete-recipe-btn" data-index="${index}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <h3><i class="fas fa-receipt"></i> ${recipe.name}</h3>
+                    <p><i class="fas fa-calendar"></i> ${recipe.date}</p>
+                    <p><i class="fas fa-cubes"></i> ${recipe.items.length} ingredients</p>
+                    <p><i class="fas fa-money-bill-wave"></i> Total Cost: ₹${recipe.total.toFixed(2)}</p>
+                `;
+                
+                card.addEventListener('click', () => showRecipeDetail(recipe));
+                
+                // Add delete button event listener
+                const deleteBtn = card.querySelector('.delete-recipe-btn');
+                deleteBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    deleteRecipe(index);
+                });
+                
+                recipeListEl.appendChild(card);
+            });
+        }
+        
+        function deleteRecipe(index) {
+            if (confirm('Are you sure you want to delete this recipe?')) {
+                savedRecipes.splice(index, 1);
+                localStorage.setItem('savedRecipes', JSON.stringify(savedRecipes));
+                updateRecipeList();
+            }
+        }
+        
+        function showRecipeDetail(recipe) {
+            detailNameEl.textContent = recipe.name;
+            detailDateEl.textContent = `Date: ${recipe.date}`;
+            
+            // Clear existing items
+            detailItemsEl.innerHTML = `
+                <div class="recipe-item">
+                    <div class="recipe-item-name">Ingredient</div>
+                    <div class="recipe-item-qty">Quantity</div>
+                    <div class="recipe-item-price">Cost</div>
+                </div>
+            `;
+            
+            // Add items
+            recipe.items.forEach(item => {
+                const categoryClass = getCategoryClass(item.category);
+                const categoryIndicator = categoryClass ? 
+                    `<span class="category-indicator ${categoryClass}">${item.category}</span>` : '';
+                    
+                const itemEl = document.createElement('div');
+                itemEl.className = 'recipe-item';
+                itemEl.innerHTML = `
+                    <div class="recipe-item-name">${item.name}${categoryIndicator}</div>
+                    <div class="recipe-item-qty">${item.qty} ${item.unit}</div>
+                    <div class="recipe-item-price">₹${item.total.toFixed(2)}</div>
+                `;
+                detailItemsEl.appendChild(itemEl);
+            });
+            
+            // Set totals
+            detailTotalEl.textContent = `₹${recipe.total.toFixed(2)}`;
+            detailRecommendedEl.textContent = `₹${recipe.recommended.toFixed(2)}`;
+            
+            // Show the detail section
+            recipeDetailEl.style.display = 'block';
+            
+            // Scroll to detail
+            recipeDetailEl.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function closeRecipeDetail() {
+            recipeDetailEl.style.display = 'none';
+        }
+        
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
